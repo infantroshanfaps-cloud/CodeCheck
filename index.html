@@ -3,26 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CodeCheck | AI Programming Assistant</title>
+<title>CodeCheck — Smart Coding Workspace</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cpath d='M25 19 13 32l12 13M39 19l12 13-12 13' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m25 33 5 5 10-12' fill='none' stroke='%23bbf7d0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090c12;--side:#0e131c;--panel:#111925;--panel2:#151e2b;--line:#263244;--text:#edf2fa;--muted:#8794a8;--purple:#a596ff;--green:#5bd6a1;--red:#ff777f;--amber:#e8bd69}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}button,select,textarea{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--side);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.6px}.logo-icon{height:34px;width:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#b2a5ff,#705de8);font-size:20px;color:white}.logo-icon span{color:#d6ffe9}.menu-label,.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#8491a5}.menu-label{margin:50px 0 14px 10px}.nav{display:grid;gap:6px}.nav a{padding:12px 11px;border-radius:8px;color:#9ca8ba;text-decoration:none;font-size:11px;font-weight:650}.nav a:hover,.nav a.active{background:#211e39;color:#c8bfff}.nav-icon{display:inline-block;width:23px;font-size:15px}.soon{float:right;font-size:8px;color:#778397}.side-bottom{margin-top:auto}.help{padding:15px;border:1px solid #302a4d;border-radius:10px;background:linear-gradient(145deg,#201d32,#151a26);margin-bottom:19px}.help b{font-size:11px}.help p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0 0}.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:10px}.avatar{width:33px;height:33px;border-radius:9px;background:#2b2548;color:#c9bfff;display:grid;place-items:center;font-size:10px;font-weight:800}.profile strong,.profile small{display:block}.profile strong{font-size:10px}.profile small{font-size:9px;color:var(--muted);margin-top:3px}.online{margin-left:auto;width:7px;height:7px;background:var(--green);border-radius:50%}.main{margin-left:245px;padding:0 48px;max-width:1600px}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:10px;color:var(--muted)}.crumb span{padding:0 9px;color:#4e5a6d}.crumb b{color:white}.top-right{display:flex;align-items:center;gap:19px}.system{font-size:9px;color:#a4afbf}.system i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}.github{font-size:10px;text-decoration:none;color:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px}.welcome{display:flex;justify-content:space-between;align-items:end;padding:39px 0 26px}.welcome h1{font-size:30px;letter-spacing:-1.4px;margin:9px 0 7px}.welcome h1 span{color:var(--purple)}.welcome p{font-size:11px;color:var(--muted)}.version{border:1px solid #343b4c;border-radius:30px;padding:8px 11px;color:#abb5c5;font-size:8px;letter-spacing:.8px}.stats{display:grid;grid-template-columns:minmax(220px,280px);gap:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat label{font-size:8px;color:#8d9aad;letter-spacing:1px;font-weight:800}.stat strong{display:block;font-size:22px;margin:9px 0 2px}.stat small{font-size:9px;color:var(--muted)}.stat .good{font-size:16px;color:var(--green);margin-top:13px}.workspace{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head h2{font-size:18px;margin:5px 0 0}.safe{font-size:9px;color:#d0b978;background:#2a2618;border:1px solid #484027;border-radius:6px;padding:7px 10px}.editor{background:#0e141e;border:1px solid #2b3749;border-radius:11px;overflow:hidden}.editor-top{height:49px;background:#121a27;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}.tab{height:49px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--purple);font:11px 'DM Mono',monospace}.file-dot{height:7px;width:7px;background:#b4a6ff;border-radius:50%}.extension{color:#8491a5}.controls{display:flex;align-items:center;gap:9px}.controls label{font-size:8px;letter-spacing:1px;color:var(--muted)}select{background:#1a2433;border:1px solid #344155;border-radius:6px;color:#e7edf7;padding:7px 24px 7px 9px;font-size:10px;outline:none}.control-btn{background:transparent;color:#b7c1d0;border:1px solid #344155;border-radius:6px;padding:6px 9px;cursor:pointer}.detect-bar{min-height:38px;padding:8px 14px;display:flex;align-items:center;gap:9px;background:#101a20;border-bottom:1px solid #263b38;font-size:9px;color:#a8b6c5}.detect-dot{width:7px;height:7px;border-radius:50%;background:#68758a}.detect-bar.detected .detect-dot{background:var(--green);box-shadow:0 0 9px #5bd6a177}.detect-bar.uncertain .detect-dot{background:var(--amber)}.detect-bar strong{color:#dce8e4;font-weight:700}.confidence{margin-left:auto;color:#8294a4}.code-area{display:flex;min-height:285px;padding:17px 0;font:12px/1.9 'DM Mono',monospace}.numbers{width:48px;flex-shrink:0;text-align:right;padding-right:15px;color:#586579;user-select:none}.code-area textarea{width:100%;min-height:255px;resize:vertical;background:transparent;border:0;outline:0;color:#d0dcef;padding:0 17px;font:12px/1.9 'DM Mono',monospace;tab-size:4;white-space:pre;overflow:auto}.code-area textarea::placeholder{color:#5d6a7e}.editor-foot{height:31px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 14px;color:#78869a;font-size:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin:13px 0 32px}.actions p{font-size:9px;color:var(--muted)}.primary{border:0;border-radius:7px;background:linear-gradient(135deg,#a394ff,#7663e8);color:white;padding:12px 16px;font-size:10px;font-weight:800;cursor:pointer}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.results{margin-top:3px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{min-height:205px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel-title{display:flex;align-items:center;gap:10px}.panel-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#1d3040;color:#8bcaff}.panel-icon.ai{background:#2a2445;color:#b6aaff}.panel-title b,.panel-title small{display:block}.panel-title b{font-size:10px}.panel-title small{font-size:8px;color:var(--muted);margin-top:3px}.pill{font-size:8px;color:#a99aff;background:#28213e;border:1px solid #453a69;border-radius:20px;padding:5px 8px}.empty{text-align:center;padding:34px 10px 12px}.empty .symbol{font-size:23px;color:#9688ed;margin-bottom:8px}.empty b{display:block;font-size:10px}.empty p{font-size:9px;color:var(--muted);line-height:1.6;max-width:260px;margin:7px auto 0}.console{margin-top:13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.console-head{height:38px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.8px}.console-head span{color:#77859a;font-size:8px}.console-body{padding:16px;min-height:65px;color:#91a0b5;font:10px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);margin-top:31px;padding:19px 0 24px;color:#6f7c90;font-size:8px;letter-spacing:.7px}footer b{color:var(--purple)}.foot-right{float:right;letter-spacing:0}
-@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;padding:0 25px}}@media(max-width:680px){.sidebar{display:none}.main{margin:0;padding:0 16px}.welcome{display:block;padding:29px 0 22px}.welcome h1{font-size:25px}.version{display:inline-block;margin-top:15px}.stats{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:9px}.results-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:12px}.primary{width:100%}.foot-right{float:none;display:block;margin-top:8px}.top-right{gap:8px}.system{font-size:8px}}
-
-.primary:disabled{opacity:.65;cursor:wait;transform:none}
-#compilerResult,#aiResult{overflow-wrap:anywhere}
-.stdin-panel{padding:14px 17px;border-top:1px solid var(--line);background:#101722}
-.stdin-panel label{display:block;font-size:9px;color:var(--muted);letter-spacing:1px;font-weight:800;margin-bottom:9px}
-.stdin-panel textarea{width:100%;resize:vertical;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#d0dcef;font:11px/1.7 'DM Mono',monospace;outline:none}
-.stdin-panel p{font-size:8px;color:var(--muted);margin:6px 0 0}
+:root{color-scheme:light;--bg:#f4f6ff;--side:#ffffff;--panel:#ffffff;--panel2:#f8f9ff;--line:#e3e7f2;--text:#17213a;--muted:#68738d;--purple:#7047eb;--purple2:#8b5cf6;--blue:#1688e8;--green:#139b68;--red:#df4965;--amber:#b7791f;--code-surface:#f7f8fd;--editor-bg:#fbfcff;--editor-text:#26334f;--shadow:0 12px 34px rgba(45,55,110,.08);--editor-font-size:14px;--editor-font-family:'DM Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#e6eaff 0,transparent 32%),var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}button,select,textarea,input{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5;box-shadow:8px 0 30px rgba(39,50,100,.035)}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.8px;color:#1b2541}.logo-icon{height:42px;width:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#1688e8);box-shadow:0 8px 18px rgba(112,71,235,.25)}.logo-icon svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.logo-icon svg .logo-check{stroke:#bbf7d0;stroke-width:3.5}.logo-accent{color:var(--purple)}
+.menu-label,.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8290ad}.menu-label{margin:48px 0 14px 10px}.nav{display:grid;gap:7px}.nav a{padding:12px 12px;border-radius:11px;color:#697590;text-decoration:none;font-size:12px;font-weight:700;transition:.18s}.nav a:hover,.nav a.active{background:linear-gradient(100deg,#f0ebff,#eef5ff);color:#6540d8}.nav a.active{box-shadow:inset 3px 0 #8057ed}.nav-icon{display:inline-block;width:25px;font-size:16px}.soon{float:right;font-size:8px;color:#9aa4b9}.side-bottom{margin-top:auto}.help{padding:16px;border:1px solid #e7ddff;border-radius:14px;background:linear-gradient(145deg,#f4efff,#eff6ff);margin-bottom:19px}.help b{font-size:12px;color:#392c70}.help p{font-size:10px;color:#737d98;line-height:1.65;margin:7px 0 0}.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#1688e8);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}.profile strong,.profile small{display:block}.profile strong{font-size:11px}.profile small{font-size:9px;color:var(--muted);margin-top:3px}.online{margin-left:auto;width:8px;height:8px;background:#20bd83;border-radius:50%;box-shadow:0 0 0 4px #dcfce9}
+.main{margin-left:252px;padding:0 46px 0;max-width:1680px}.topbar{height:72px;border-bottom:1px solid rgba(220,225,240,.85);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:11px;color:var(--muted)}.crumb span{padding:0 9px;color:#b3bad0}.crumb b{color:#273451}.top-right{display:flex;align-items:center;gap:10px}.github,.toolbar-btn{font-size:11px;text-decoration:none;color:#4d5874;background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:750;box-shadow:0 3px 10px rgba(34,46,90,.035)}.toolbar-btn:hover,.github:hover{border-color:#c7b8ff;color:var(--purple)}.welcome{display:flex;justify-content:space-between;align-items:center;padding:34px 0 24px}.welcome h1{font-size:34px;letter-spacing:-1.7px;margin:8px 0 7px;color:#1d2947}.welcome h1 span{background:linear-gradient(90deg,#7047eb,#1688e8);background-clip:text;-webkit-background-clip:text;color:transparent}.welcome p{font-size:12px;color:#707c97;margin:0}.welcome-badge{border:1px solid #d9d0ff;border-radius:30px;padding:10px 14px;color:#6745d6;background:#f4f0ff;font-size:9px;font-weight:850;letter-spacing:.8px;white-space:nowrap}.welcome-badge span,.auto-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b981;margin-right:6px;box-shadow:0 0 0 3px #d8f8e9}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stat{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.stat-icon{height:39px;width:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;background:#f0ebff;color:#7449e8;font-size:18px;font-weight:800}.accent-stat .stat-icon{background:#eaf4ff;color:#1688e8}.stat label{font-size:8px;color:#8792aa;letter-spacing:1.1px;font-weight:850}.stat strong{display:block;font-size:19px;margin:3px 0 1px;color:#202c49}.stat small{font-size:9px;color:#8792a8}
+.workspace{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:13px}.section-head h2{font-size:19px;margin:5px 0 0;letter-spacing:-.5px}.editor{background:var(--editor-bg);border:1px solid #dce2f0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.editor-top{min-height:54px;background:linear-gradient(100deg,#fff,#f7f8ff);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px}.tab{height:54px;display:flex;align-items:center;gap:9px;border-bottom:3px solid var(--purple);font:12px var(--editor-font-family);color:#293653}.file-dot{height:8px;width:8px;background:linear-gradient(135deg,#8b5cf6,#1688e8);border-radius:50%;box-shadow:0 0 0 3px #eee9ff}.extension{color:#8a94ab}.controls{display:flex;align-items:center;gap:8px}.auto-pill{font-size:8px;color:#16855f;letter-spacing:.8px;font-weight:850;background:#e8fbf2;border:1px solid #c9f2df;border-radius:20px;padding:7px 10px}.auto-pill i{width:6px;height:6px;box-shadow:none;margin-right:5px}.control-btn,.icon-btn{background:#fff;color:#596681;border:1px solid #e0e5f1;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:10px;font-weight:750;transition:.18s}.control-btn:hover,.icon-btn:hover{border-color:#b9a8ff;color:#6944dc;background:#f8f5ff}.detect-bar{min-height:40px;padding:9px 15px;display:flex;align-items:center;gap:9px;background:#f5f9ff;border-bottom:1px solid #e6edf9;font-size:10px;color:#64718c}.detect-dot{width:7px;height:7px;border-radius:50%;background:#9aa7bd}.detect-bar.detected .detect-dot{background:#17ae79;box-shadow:0 0 0 4px #dcf8eb}.detect-bar.uncertain .detect-dot{background:#e2a12a}.detect-bar strong{color:#3f35a4;font-weight:800}.confidence{margin-left:auto;color:#8a95aa;font-size:8px;font-weight:800;letter-spacing:.5px}.code-area{display:flex;min-height:260px;height:320px;padding:17px 0 12px;font:var(--editor-font-size)/1.9 var(--editor-font-family);overflow:auto}.numbers{width:54px;flex-shrink:0;text-align:right;padding-right:16px;color:#a0a9bc;user-select:none;line-height:1.9}.code-area textarea{width:100%;min-height:100%;resize:none;background:transparent;border:0;outline:0;color:var(--editor-text);padding:0 18px;font:var(--editor-font-size)/1.9 var(--editor-font-family);tab-size:4;white-space:pre;overflow:auto}.code-area textarea::placeholder{color:#a8b1c4}.stdin-panel{padding:13px 17px;border-top:1px solid var(--line);background:#f7f9ff}.stdin-panel label{display:block;font-size:9px;color:#75819c;letter-spacing:1px;font-weight:850;margin-bottom:8px}.stdin-panel textarea{width:100%;resize:vertical;background:#fff;border:1px solid #e0e6f2;border-radius:9px;padding:10px;color:#34415e;font:11px/1.7 var(--editor-font-family);outline:none}.stdin-panel textarea:focus{border-color:#a994ff;box-shadow:0 0 0 3px #f0ebff}.stdin-panel p{font-size:8px;color:#8b96ad;margin:6px 0 0}.editor-foot{height:33px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 15px;color:#8b96aa;font-size:9px;background:#fff}.resize-handle{height:14px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none}.resize-handle span{width:46px;height:4px;border-radius:9px;background:#c9c2e9;transition:.15s}.resize-handle:hover span,.resize-handle.dragging span{width:70px;background:#8057ed}
+.actions{display:flex;justify-content:space-between;align-items:center;margin:8px 0 26px}.actions p{font-size:10px;color:#8590a8}.tip-icon{color:#8358e9}.primary{border:0;border-radius:11px;background:linear-gradient(110deg,#7548ed,#4779ed);color:white;padding:12px 17px;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 8px 18px rgba(105,75,225,.22);transition:.18s}.primary:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 22px rgba(105,75,225,.28)}.primary:disabled{opacity:.65;cursor:wait;transform:none}.shortcut{margin-left:10px;padding:3px 6px;border-radius:5px;background:#ffffff25;font-size:8px}
+.results{margin-top:4px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{min-height:205px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel-title{display:flex;align-items:center;gap:10px}.panel-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#eaf4ff;color:#1688e8;font-size:16px}.panel-icon.ai{background:#f0ebff;color:#8054eb}.panel-title b,.panel-title small{display:block}.panel-title b{font-size:11px}.panel-title small{font-size:9px;color:#8a95aa;margin-top:3px}.pill{font-size:8px;color:#6845d8;background:#f2edff;border:1px solid #e2d8ff;border-radius:20px;padding:6px 9px;font-weight:800}.empty{text-align:center;padding:34px 10px 12px}.empty .symbol{font-size:25px;color:#8a67ed;margin-bottom:8px}.empty b{display:block;font-size:11px;color:#35415d}.empty p{font-size:9px;color:#8a95aa;line-height:1.65;max-width:280px;margin:7px auto 0}#compilerResult,#aiResult{overflow-wrap:anywhere}#compilerResult pre,#aiResult pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-surface)!important;border:1px solid var(--line)!important;border-radius:9px;padding:11px;color:var(--text)!important;font:10px/1.65 var(--editor-font-family)!important}.console{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.console-head{min-height:54px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.console-heading{display:flex;align-items:center;gap:10px}.console-heading b,.console-heading small{display:block}.console-heading b{font-size:10px;letter-spacing:.8px}.console-heading small{font-size:8px;color:#8a95aa;margin-top:3px}.terminal-mark{width:30px;height:30px;border-radius:9px;background:#eaf4ff;color:#1677cf;display:grid;place-items:center;font:800 12px var(--editor-font-family)}.console-actions{display:flex;gap:7px}.console-btn{background:#fff;border:1px solid #e1e6f1;border-radius:8px;padding:7px 10px;color:#697590;font-size:9px;font-weight:750}.console-btn:hover{color:#6944dc;border-color:#c9b8ff;background:#faf8ff}.console-body{padding:16px;min-height:105px;height:150px;resize:vertical;overflow:auto;color:#46536e;background:#fbfcff;font:11px/1.8 var(--editor-font-family);white-space:pre-wrap;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:28px;padding:19px 0 24px;color:#8490a8;font-size:9px;letter-spacing:.4px}footer b{color:var(--purple);letter-spacing:1.2px}footer span i{color:#8b5cf6;font-style:normal}
+.settings-panel{position:fixed;z-index:20;right:42px;top:62px;width:290px;padding:16px;background:#fff;border:1px solid #e2e6f1;border-radius:15px;box-shadow:0 18px 50px rgba(34,43,84,.18)}.settings-panel[hidden]{display:none}.settings-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.settings-title b,.settings-title small{display:block}.settings-title b{font-size:12px}.settings-title small{font-size:9px;color:#8a95aa;margin-top:3px}.icon-btn{font-size:17px;padding:2px 8px}.setting-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-size:10px;color:#5f6b85;font-weight:750}.setting-row output{font-size:9px;color:#7850e5}.theme-options{display:flex;gap:6px}.theme-choice{border:1px solid #e2e6f1;border-radius:8px;background:#fff;color:#68738d;padding:7px 10px;font-size:9px;font-weight:750}.theme-choice.active{background:#f1edff;border-color:#cfc1ff;color:#6945d8}.range-control{width:100%;accent-color:#8057ed}.setting-select{background:#fff;border:1px solid #e2e6f1;border-radius:8px;color:#5d6984;padding:7px;font-size:9px}.editor:fullscreen{background:var(--editor-bg);padding:18px;overflow:auto}.editor:fullscreen .code-area{height:calc(100vh - 260px)}
+@media(max-width:1050px){.main{padding:0 26px}.sidebar{width:225px}.main{margin-left:225px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+@media(max-width:720px){.sidebar{display:none}.main{margin:0;padding:0 15px}.topbar{height:60px}.welcome{display:block;padding:25px 0 18px}.welcome h1{font-size:27px}.welcome-badge{display:inline-block;margin-top:14px}.stats{grid-template-columns:1fr}.stats .stat:last-child{grid-column:auto}.section-head{align-items:flex-start;flex-direction:column;gap:9px}.results-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:10px}.primary{width:100%}.controls{gap:5px}.control-btn{padding:7px}.control-btn span{display:none}.auto-pill{font-size:7px;padding:7px}.console-head{align-items:flex-start;padding:12px;flex-direction:column}.console-actions{width:100%}.console-btn{flex:1}.settings-panel{right:12px;top:58px;width:min(290px,calc(100vw - 24px))}.confidence{font-size:7px}.detect-bar{font-size:8px}.github{padding:8px}.toolbar-btn{padding:8px}.toolbar-btn span{display:none}}
+[data-theme="dark"]{color-scheme:dark;--bg:#0d1220;--side:#11182a;--panel:#151e31;--panel2:#1a2540;--line:#293650;--text:#edf2ff;--muted:#9aa7c0;--code-surface:#111a2c;--editor-bg:#111a2c;--editor-text:#dce6ff;--shadow:0 12px 34px rgba(0,0,0,.18)}
+[data-theme="dark"] body{background:radial-gradient(circle at 80% -10%,#24204b 0,transparent 35%),var(--bg);color:var(--text)}[data-theme="dark"] .sidebar,[data-theme="dark"] .settings-panel{background:#11182a;border-color:var(--line)}[data-theme="dark"] .logo,[data-theme="dark"] .crumb b,[data-theme="dark"] .welcome h1,[data-theme="dark"] .stat strong,[data-theme="dark"] .panel-title b,[data-theme="dark"] .empty b{color:#edf2ff}[data-theme="dark"] .nav a{color:#a6b1c9}[data-theme="dark"] .nav a:hover,[data-theme="dark"] .nav a.active{background:#29234a;color:#d2c7ff}[data-theme="dark"] .help{background:linear-gradient(145deg,#29234a,#18243a);border-color:#44386e}[data-theme="dark"] .help b{color:#e1d9ff}[data-theme="dark"] .github,[data-theme="dark"] .toolbar-btn,[data-theme="dark"] .control-btn,[data-theme="dark"] .icon-btn,[data-theme="dark"] .console-btn,[data-theme="dark"] .theme-choice,[data-theme="dark"] .setting-select{background:#1b2740;color:#dce5fa;border-color:#34425e}[data-theme="dark"] .editor,[data-theme="dark"] .editor-top,[data-theme="dark"] .editor-foot,[data-theme="dark"] .console-body{background:var(--editor-bg);border-color:var(--line)}[data-theme="dark"] .detect-bar,[data-theme="dark"] .stdin-panel{background:#17233a;border-color:var(--line);color:#b7c4dc}[data-theme="dark"] .stdin-panel textarea{background:#111a2c;color:#e5edff;border-color:#34425e}[data-theme="dark"] .console-heading b,[data-theme="dark"] .tab{color:#e5edff}[data-theme="dark"] .settings-title b,[data-theme="dark"] .setting-row{color:#e5edff}[data-theme="dark"] .theme-choice.active{background:#30265a;border-color:#7659d6;color:#e6dcff}[data-theme="dark"] .stat-icon{background:#29234a;color:#c7b8ff}[data-theme="dark"] .accent-stat .stat-icon{background:#173654;color:#8bc8ff}[data-theme="dark"] .welcome-badge{background:#29234a;border-color:#4a3b7a;color:#d4c9ff}[data-theme="dark"] .pill{background:#29234a;border-color:#4a3b7a;color:#d4c9ff}[data-theme="dark"] .auto-pill{background:#153c32;border-color:#245e4c;color:#8be0bd}[data-theme="dark"] .console-btn:hover,[data-theme="dark"] .control-btn:hover{background:#30265a}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#202b49;color:#fff;padding:10px 15px;border-radius:10px;font-size:11px;font-weight:750;box-shadow:0 10px 30px rgba(20,30,65,.2);z-index:50;transition:.2s}.toast.visible{opacity:1;transform:translate(-50%,0)}
+[data-theme="dark"] .toast{background:#eee9ff;color:#31245e}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="logo"><div class="logo-icon">C<span>.</span></div>CodeCheck</div>
+  <div class="logo">
+    <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 12 7 24l11 12M30 12l11 12-11 12"/><path class="logo-check" d="m18 25 5 5 10-12"/></svg></div>
+    <span>Code<span class="logo-accent">Check</span></span>
+  </div>
   <div class="menu-label">WORKSPACE</div>
   <nav class="nav">
     <a class="active" href="#dashboard"><span class="nav-icon">▦</span>Dashboard</a>
@@ -38,18 +48,36 @@
 
 <main class="main" id="dashboard">
   <header class="topbar">
-    <div class="crumb">Workspace <span>/</span><b>Dashboard</b></div>
-    <div class="top-right"><a class="github" href="https://github.com/infantroshanfaps-cloud" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <div class="crumb">Workspace <span>/</span><b>Code editor</b></div>
+    <div class="top-right">
+      <button class="toolbar-btn" id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel">⚙ <span>Appearance</span></button>
+      <a class="github" href="https://github.com/infantroshanfaps-cloud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
   </header>
-
-<section class="stats"><article class="stat"><label>SUPPORTED LANGUAGES</label><strong>10</strong><small>Automatic language recognition</small></article></section>
+  <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="settings-title"><div><b>Workspace appearance</b><small>Customize your coding space</small></div><button class="icon-btn" id="closeSettings" aria-label="Close settings">×</button></div>
+    <div class="setting-row"><span>Theme</span><div class="theme-options"><button class="theme-choice active" data-theme-choice="light">☀ Light</button><button class="theme-choice" data-theme-choice="dark">☾ Dark</button></div></div>
+    <div class="setting-row"><label for="fontSize">Editor font size</label><output id="fontSizeValue">14 px</output></div>
+    <input id="fontSize" class="range-control" type="range" min="12" max="20" value="14">
+    <div class="setting-row"><label for="fontFamily">Editor font</label><select id="fontFamily" class="setting-select"><option value="'DM Mono', monospace">DM Mono</option><option value="Consolas, monospace">Consolas</option><option value="'Courier New', monospace">Courier New</option></select></div>
+  </div>
+  <section class="welcome">
+    <div><div class="eyebrow">YOUR AI-POWERED CODING SPACE</div><h1>Build. Run. <span>Understand.</span></h1><p>Write code, run it in a secure execution environment, and learn from every result.</p></div>
+    <div class="welcome-badge"><span></span> 10 LANGUAGES · AUTO-DETECT</div>
+  </section>
+  <section class="stats"><article class="stat"><div class="stat-icon">⌘</div><div><label>SUPPORTED LANGUAGES</label><strong>10</strong><small>Automatic language recognition</small></div></article><article class="stat accent-stat"><div class="stat-icon">✦</div><div><label>AI ASSISTANT</label><strong>Gemini</strong><small>Code explanations and suggestions</small></div></article><article class="stat"><div class="stat-icon">▶</div><div><label>CODE EXECUTION</label><strong>Ready</strong><small>Sandboxed program execution</small></div></article></section>
 
   <section class="workspace" id="workspace">
     <div class="section-head"><div><div class="eyebrow">CODE WORKSPACE</div><h2>New analysis</h2></div></div>
     <div class="editor">
       <div class="editor-top">
         <div class="tab"><i class="file-dot"></i>main<span class="extension" id="extension">.py</span></div>
-        <div class="controls"><span style="font-size:8px;color:var(--muted);letter-spacing:1px">AUTO-DETECT</span><button class="control-btn" id="clear" title="Clear code">⌫</button></div>
+        <div class="controls">
+          <span class="auto-pill"><i></i> AUTO-DETECT</span>
+          <button class="control-btn" id="downloadCode" title="Download code">↓ <span>Download</span></button>
+          <button class="control-btn" id="fullscreenEditor" title="Toggle full screen">⛶ <span>Focus</span></button>
+          <button class="control-btn" id="clear" title="Clear code" aria-label="Clear code">⌫</button>
+        </div>
       </div>
 
       <div class="detect-bar" id="detectBar">
@@ -69,8 +97,9 @@
       </div>
       <div class="editor-foot"><span id="lineCount">0 lines</span><span id="langFoot">Language: Auto-detect &nbsp;·&nbsp; UTF-8</span></div>
     </div>
+    <div class="resize-handle" id="editorResize" role="separator" aria-label="Drag to resize the code editor" title="Drag to resize editor"><span></span></div>
 
-    <div class="actions"><p>TIP &nbsp; Auto-detection works best with a few recognizable lines of code.</p><button class="primary" id="analyze">✧ &nbsp; Analyze Code &nbsp; →</button></div>
+    <div class="actions"><p><span class="tip-icon">✦</span> Auto-detection works best with a few recognizable lines of code.</p><button class="primary" id="analyze"><span>▶</span> &nbsp; Run &amp; Analyze Code <span class="shortcut">Ctrl ↵</span></button></div>
   </section>
 
   <section class="results">
@@ -85,9 +114,14 @@
         <div class="empty" id="aiResult"><div class="symbol">✳</div><b>Your AI explanation will appear here</b><p>Get possible causes, explanations and suggested corrections.</p></div>
       </article>
     </div>
-    <article class="console"><div class="console-head"><b>● &nbsp; OUTPUT CONSOLE</b><span id="consoleMeta">BACKEND</span></div><div class="console-body" id="output" aria-live="polite">Waiting for your code analysis...</div></article>
+    <article class="console" id="consolePanel">
+      <div class="console-head"><div class="console-heading"><span class="terminal-mark">›_</span><div><b>OUTPUT CONSOLE</b><small id="consoleMeta">READY FOR EXECUTION</small></div></div>
+        <div class="console-actions"><button class="console-btn" id="copyOutput" title="Copy output">▢ Copy output</button><button class="console-btn" id="clearOutput" title="Clear output">⌫ Clear</button></div>
+      </div>
+      <div class="console-body" id="output" aria-live="polite">Your program output will appear here after execution.</div>
+    </article>
   </section>
-  <footer><b>CODECHECK</b> &nbsp;·&nbsp; Built for curious minds.</footer>
+  <footer><b>CODECHECK</b><span>Made for curious minds <i>✦</i></span></footer>
 </main>
 </div>
 
@@ -218,7 +252,7 @@ function renderCompiler(result) {
   container.innerHTML = `<div style="text-align:left;padding:14px 3px">
     <b style="font-size:11px">${escapeHTML(heading)}</b>
     <p style="font-size:9px;color:var(--muted);line-height:1.6">${escapeHTML(summary)}</p>
-    ${issues.length ? issues.map(item => `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#cbd5e1;font:10px/1.6 'DM Mono',monospace">${escapeHTML(item)}</pre>`).join("") : ""}
+    ${issues.length ? issues.map(item => `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-surface);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font:10px/1.6 var(--editor-font-family)">${escapeHTML(item)}</pre>`).join("") : ""}
   </div>`;
 }
 
@@ -235,9 +269,9 @@ function renderAI(result) {
   const suggestions = Array.isArray(result.suggestions) ? result.suggestions : [];
   const corrected = result.corrected_code;
   container.innerHTML = `<div style="text-align:left;padding:14px 3px">
-    <div style="font-size:10px;line-height:1.75;white-space:pre-wrap">${explanation}</div>
-    ${suggestions.length ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested next steps</b><ul style="padding-left:18px;color:#b9c5d5;font-size:9px;line-height:1.8">${suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>` : ""}
-    ${corrected ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested corrected code</b><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#cbd5e1;font:10px/1.6 'DM Mono',monospace">${escapeHTML(corrected)}</pre><button class="control-btn" id="useCorrection" style="margin-top:8px">Use suggested code</button>` : ""}
+    <div style="font-size:11px;line-height:1.8;white-space:pre-wrap">${explanation}</div>
+    ${suggestions.length ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested next steps</b><ul style="padding-left:18px;color:var(--muted);font-size:9px;line-height:1.8">${suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>` : ""}
+    ${corrected ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested corrected code</b><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-surface);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font:10px/1.6 var(--editor-font-family)">${escapeHTML(corrected)}</pre><button class="control-btn" id="useCorrection" style="margin-top:8px">Use suggested code</button>` : ""}
   </div>`;
   if (corrected) {
     document.getElementById("useCorrection").addEventListener("click", () => {
@@ -295,6 +329,120 @@ document.getElementById("analyze").addEventListener("click", async () => {
     button.disabled = false;
     button.textContent = "✧  Analyze Code  →";
   }
+});
+
+
+// Workspace preferences and utility controls.
+const root = document.documentElement;
+const settingsPanel = document.getElementById("settingsPanel");
+const settingsToggle = document.getElementById("settingsToggle");
+const fontSizeControl = document.getElementById("fontSize");
+const fontSizeValue = document.getElementById("fontSizeValue");
+const fontFamilyControl = document.getElementById("fontFamily");
+const outputPanel = document.getElementById("output");
+const codeArea = document.querySelector(".code-area");
+const editorResize = document.getElementById("editorResize");
+
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    button.classList.toggle("active", button.dataset.themeChoice === theme);
+  });
+  localStorage.setItem("codecheck-theme", theme);
+}
+applyTheme(localStorage.getItem("codecheck-theme") || "light");
+settingsToggle.addEventListener("click", () => {
+  settingsPanel.hidden = !settingsPanel.hidden;
+  settingsToggle.setAttribute("aria-expanded", String(!settingsPanel.hidden));
+});
+document.getElementById("closeSettings").addEventListener("click", () => {
+  settingsPanel.hidden = true;
+  settingsToggle.setAttribute("aria-expanded", "false");
+});
+document.querySelectorAll("[data-theme-choice]").forEach(button => {
+  button.addEventListener("click", () => applyTheme(button.dataset.themeChoice));
+});
+fontSizeControl.addEventListener("input", () => {
+  root.style.setProperty("--editor-font-size", `${fontSizeControl.value}px`);
+  fontSizeValue.textContent = `${fontSizeControl.value} px`;
+  localStorage.setItem("codecheck-font-size", fontSizeControl.value);
+});
+fontFamilyControl.addEventListener("change", () => {
+  root.style.setProperty("--editor-font-family", fontFamilyControl.value);
+  localStorage.setItem("codecheck-font-family", fontFamilyControl.value);
+});
+const savedFontSize = localStorage.getItem("codecheck-font-size");
+if (savedFontSize) { fontSizeControl.value = savedFontSize; fontSizeControl.dispatchEvent(new Event("input")); }
+const savedFontFamily = localStorage.getItem("codecheck-font-family");
+if (savedFontFamily) { fontFamilyControl.value = savedFontFamily; root.style.setProperty("--editor-font-family", savedFontFamily); }
+
+async function copyText(text, successMessage) {
+  if (!text || !text.trim()) { showToast("There is nothing to copy yet."); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMessage);
+  } catch (_) {
+    const temp = document.createElement("textarea");
+    temp.value = text; temp.style.position = "fixed"; temp.style.opacity = "0";
+    document.body.appendChild(temp); temp.select();
+    const ok = document.execCommand("copy"); temp.remove();
+    showToast(ok ? successMessage : "Copy was blocked by the browser.");
+  }
+}
+function showToast(message) {
+  let toast = document.getElementById("codecheckToast");
+  if (!toast) { toast = document.createElement("div"); toast.id = "codecheckToast"; toast.className = "toast"; document.body.appendChild(toast); }
+  toast.textContent = message; toast.classList.add("visible");
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove("visible"), 2100);
+}
+document.getElementById("copyOutput").addEventListener("click", () => copyText(outputPanel.textContent, "Program output copied."));
+document.getElementById("clearOutput").addEventListener("click", () => {
+  outputPanel.textContent = "Console cleared. Run your code to see new output.";
+  document.getElementById("consoleMeta").textContent = "CLEARED";
+});
+document.getElementById("downloadCode").addEventListener("click", () => {
+  if (!editor.value.trim()) { showToast("Write some code before downloading."); return; }
+  const ext = languages[detectedLanguage]?.ext || ".txt";
+  const blob = new Blob([editor.value], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob); const link = document.createElement("a");
+  link.href = url; link.download = `codecheck${ext}`; link.click(); URL.revokeObjectURL(url);
+  showToast("Code file downloaded.");
+});
+document.getElementById("fullscreenEditor").addEventListener("click", async () => {
+  const box = document.querySelector(".editor");
+  try { if (!document.fullscreenElement) await box.requestFullscreen(); else await document.exitFullscreen(); }
+  catch (_) { box.classList.toggle("editor-focus"); }
+});
+
+// Drag the grip below the editor to change its height.
+let resizeStartY = 0, resizeStartHeight = 0;
+editorResize.addEventListener("pointerdown", event => {
+  resizeStartY = event.clientY; resizeStartHeight = codeArea.getBoundingClientRect().height;
+  editorResize.classList.add("dragging"); editorResize.setPointerCapture(event.pointerId);
+});
+editorResize.addEventListener("pointermove", event => {
+  if (!editorResize.hasPointerCapture(event.pointerId)) return;
+  const next = Math.max(180, Math.min(720, resizeStartHeight + event.clientY - resizeStartY));
+  codeArea.style.height = `${next}px`;
+});
+function stopEditorResize() { editorResize.classList.remove("dragging"); }
+editorResize.addEventListener("pointerup", stopEditorResize);
+editorResize.addEventListener("pointercancel", stopEditorResize);
+
+// Restore the local draft and keep changes in this browser only.
+try {
+  const draft = localStorage.getItem("codecheck-draft");
+  const savedInput = localStorage.getItem("codecheck-stdin");
+  if (draft && !editor.value) editor.value = draft;
+  if (savedInput) document.getElementById("stdin").value = savedInput;
+} catch (_) {}
+editor.addEventListener("input", () => { try { localStorage.setItem("codecheck-draft", editor.value); } catch (_) {} });
+document.getElementById("stdin").addEventListener("input", event => { try { localStorage.setItem("codecheck-stdin", event.target.value); } catch (_) {} });
+
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); document.getElementById("analyze").click(); }
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "c") { event.preventDefault(); copyText(outputPanel.textContent, "Program output copied."); }
+  if (event.key === "Escape" && !settingsPanel.hidden) { settingsPanel.hidden = true; settingsToggle.setAttribute("aria-expanded", "false"); }
 });
 
 
