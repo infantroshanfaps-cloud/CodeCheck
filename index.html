@@ -13,6 +13,10 @@
 
 .primary:disabled{opacity:.65;cursor:wait;transform:none}
 #compilerResult,#aiResult{overflow-wrap:anywhere}
+.stdin-panel{padding:14px 17px;border-top:1px solid var(--line);background:#101722}
+.stdin-panel label{display:block;font-size:9px;color:var(--muted);letter-spacing:1px;font-weight:800;margin-bottom:9px}
+.stdin-panel textarea{width:100%;resize:vertical;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#d0dcef;font:11px/1.7 'DM Mono',monospace;outline:none}
+.stdin-panel p{font-size:8px;color:var(--muted);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -73,6 +77,11 @@
       <div class="code-area">
         <div class="numbers" id="numbers">1</div>
         <textarea id="code" spellcheck="false" placeholder="// Start typing your code here...&#10;// The programming language will be detected automatically."></textarea>
+      </div>
+      <div class="stdin-panel">
+        <label for="stdin">CUSTOM PROGRAM INPUT (STDIN)</label>
+        <textarea id="stdin" rows="3" placeholder="Enter input for your program here..."></textarea>
+        <p>Optional · Used for scanf(), input(), Scanner and other input functions.</p>
       </div>
       <div class="editor-foot"><span id="lineCount">0 lines</span><span id="langFoot">Language: Auto-detect &nbsp;·&nbsp; UTF-8</span></div>
     </div>
@@ -306,19 +315,28 @@ document.getElementById("analyze").addEventListener("click", async () => {
   document.getElementById("compilerStatus").textContent = "Checking";
   document.getElementById("aiStatus").textContent = "Thinking";
   output.textContent = "Sending code to the CodeCheck backend...";
+  document.getElementById("consoleMeta").textContent = "RUNNING";
   try {
     const response = await fetch("/api/analyze", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({code, language:selected})
+      body: JSON.stringify({
+        code: code,
+        language: selected,
+        stdin: document.getElementById("stdin").value
+      })
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
     renderCompiler(data.compiler);
     renderAI(data.ai);
     output.textContent = data.console || "Analysis completed.";
+    if (data.execution && data.execution.status) {
+      document.getElementById("consoleMeta").textContent = data.execution.status.toUpperCase();
+    }
   } catch (error) {
     output.textContent = `Backend error: ${error.message}`;
+    document.getElementById("consoleMeta").textContent = "ERROR";
     document.getElementById("compilerStatus").textContent = "Error";
     document.getElementById("aiStatus").textContent = "Unavailable";
   } finally {
