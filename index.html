@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCheck | AI Programming Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c12;--side:#0e131c;--panel:#111925;--panel2:#151e2b;--line:#263244;--text:#edf2fa;--muted:#8794a8;--purple:#a596ff;--green:#5bd6a1;--red:#ff777f;--amber:#e8bd69}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}button,select,textarea{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--side);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.6px}.logo-icon{height:34px;width:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#b2a5ff,#705de8);font-size:20px;color:white}.logo-icon span{color:#d6ffe9}.menu-label,.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#8491a5}.menu-label{margin:50px 0 14px 10px}.nav{display:grid;gap:6px}.nav a{padding:12px 11px;border-radius:8px;color:#9ca8ba;text-decoration:none;font-size:11px;font-weight:650}.nav a:hover,.nav a.active{background:#211e39;color:#c8bfff}.nav-icon{display:inline-block;width:23px;font-size:15px}.soon{float:right;font-size:8px;color:#778397}.side-bottom{margin-top:auto}.help{padding:15px;border:1px solid #302a4d;border-radius:10px;background:linear-gradient(145deg,#201d32,#151a26);margin-bottom:19px}.help b{font-size:11px}.help p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0 0}.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:10px}.avatar{width:33px;height:33px;border-radius:9px;background:#2b2548;color:#c9bfff;display:grid;place-items:center;font-size:10px;font-weight:800}.profile strong,.profile small{display:block}.profile strong{font-size:10px}.profile small{font-size:9px;color:var(--muted);margin-top:3px}.online{margin-left:auto;width:7px;height:7px;background:var(--green);border-radius:50%}.main{margin-left:245px;padding:0 48px;max-width:1600px}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:10px;color:var(--muted)}.crumb span{padding:0 9px;color:#4e5a6d}.crumb b{color:white}.top-right{display:flex;align-items:center;gap:19px}.system{font-size:9px;color:#a4afbf}.system i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}.github{font-size:10px;text-decoration:none;color:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px}.welcome{display:flex;justify-content:space-between;align-items:end;padding:39px 0 26px}.welcome h1{font-size:30px;letter-spacing:-1.4px;margin:9px 0 7px}.welcome h1 span{color:var(--purple)}.welcome p{font-size:11px;color:var(--muted)}.version{border:1px solid #343b4c;border-radius:30px;padding:8px 11px;color:#abb5c5;font-size:8px;letter-spacing:.8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat label{font-size:8px;color:#8d9aad;letter-spacing:1px;font-weight:800}.stat strong{display:block;font-size:22px;margin:9px 0 2px}.stat small{font-size:9px;color:var(--muted)}.stat .good{font-size:16px;color:var(--green);margin-top:13px}.workspace{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head h2{font-size:18px;margin:5px 0 0}.safe{font-size:9px;color:#d0b978;background:#2a2618;border:1px solid #484027;border-radius:6px;padding:7px 10px}.editor{background:#0e141e;border:1px solid #2b3749;border-radius:11px;overflow:hidden}.editor-top{height:49px;background:#121a27;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}.tab{height:49px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--purple);font:11px 'DM Mono',monospace}.file-dot{height:7px;width:7px;background:#b4a6ff;border-radius:50%}.extension{color:#8491a5}.controls{display:flex;align-items:center;gap:9px}.controls label{font-size:8px;letter-spacing:1px;color:var(--muted)}select{background:#1a2433;border:1px solid #344155;border-radius:6px;color:#e7edf7;padding:7px 24px 7px 9px;font-size:10px;outline:none}.control-btn{background:transparent;color:#b7c1d0;border:1px solid #344155;border-radius:6px;padding:6px 9px;cursor:pointer}.detect-bar{min-height:38px;padding:8px 14px;display:flex;align-items:center;gap:9px;background:#101a20;border-bottom:1px solid #263b38;font-size:9px;color:#a8b6c5}.detect-dot{width:7px;height:7px;border-radius:50%;background:#68758a}.detect-bar.detected .detect-dot{background:var(--green);box-shadow:0 0 9px #5bd6a177}.detect-bar.uncertain .detect-dot{background:var(--amber)}.detect-bar strong{color:#dce8e4;font-weight:700}.confidence{margin-left:auto;color:#8294a4}.code-area{display:flex;min-height:285px;padding:17px 0;font:12px/1.9 'DM Mono',monospace}.numbers{width:48px;flex-shrink:0;text-align:right;padding-right:15px;color:#586579;user-select:none}.code-area textarea{width:100%;min-height:255px;resize:vertical;background:transparent;border:0;outline:0;color:#d0dcef;padding:0 17px;font:12px/1.9 'DM Mono',monospace;tab-size:4;white-space:pre;overflow:auto}.code-area textarea::placeholder{color:#5d6a7e}.editor-foot{height:31px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 14px;color:#78869a;font-size:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin:13px 0 32px}.actions p{font-size:9px;color:var(--muted)}.primary{border:0;border-radius:7px;background:linear-gradient(135deg,#a394ff,#7663e8);color:white;padding:12px 16px;font-size:10px;font-weight:800;cursor:pointer}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.results{margin-top:3px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{min-height:205px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel-title{display:flex;align-items:center;gap:10px}.panel-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#1d3040;color:#8bcaff}.panel-icon.ai{background:#2a2445;color:#b6aaff}.panel-title b,.panel-title small{display:block}.panel-title b{font-size:10px}.panel-title small{font-size:8px;color:var(--muted);margin-top:3px}.pill{font-size:8px;color:#a99aff;background:#28213e;border:1px solid #453a69;border-radius:20px;padding:5px 8px}.empty{text-align:center;padding:34px 10px 12px}.empty .symbol{font-size:23px;color:#9688ed;margin-bottom:8px}.empty b{display:block;font-size:10px}.empty p{font-size:9px;color:var(--muted);line-height:1.6;max-width:260px;margin:7px auto 0}.console{margin-top:13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.console-head{height:38px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.8px}.console-head span{color:#77859a;font-size:8px}.console-body{padding:16px;min-height:65px;color:#91a0b5;font:10px 'DM Mono',monospace}footer{border-top:1px solid var(--line);margin-top:31px;padding:19px 0 24px;color:#6f7c90;font-size:8px;letter-spacing:.7px}footer b{color:var(--purple)}.foot-right{float:right;letter-spacing:0}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;padding:0 25px}}@media(max-width:680px){.sidebar{display:none}.main{margin:0;padding:0 16px}.welcome{display:block;padding:29px 0 22px}.welcome h1{font-size:25px}.version{display:inline-block;margin-top:15px}.stats{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:9px}.results-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:12px}.primary{width:100%}.foot-right{float:none;display:block;margin-top:8px}.top-right{gap:8px}.system{font-size:8px}}
+
+.primary:disabled{opacity:.65;cursor:wait;transform:none}
+#compilerResult,#aiResult{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><div class="logo-icon">C<span>.</span></div>CodeCheck</div>
+  <div class="menu-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="#workspace"><span class="nav-icon">⌘</span>New Analysis</a>
+    <a href="#history"><span class="nav-icon">◷</span>Analysis History <span class="soon">SOON</span></a>
+    <a href="#learning"><span class="nav-icon">▤</span>Learning Hub <span class="soon">SOON</span></a>
+  </nav>
+  <div class="side-bottom">
+    <div class="help"><div style="color:#b9adff;font-size:21px;margin-bottom:9px">✳</div><b>Write better code.</b><p>Understand the why behind every programming error.</p></div>
+    <div class="profile"><div class="avatar">CC</div><div><strong>Local Workspace</strong><small>Project Preview</small></div><i class="online"></i></div>
+  </div>
+</aside>
+
+<main class="main" id="dashboard">
+  <header class="topbar">
+    <div class="crumb">Workspace <span>/</span><b>Dashboard</b></div>
+    <div class="top-right"><div class="system"><i></i><span id="systemStatus">Connecting to backend...</span></div><a class="github" href="https://github.com/" target="_blank">GitHub ↗</a></div>
+  </header>
+
+  <section class="welcome">
+    <div><div class="eyebrow">YOUR DEVELOPMENT COMPANION</div><h1>Make errors <span>make sense.</span></h1><p>Analyze your code, understand issues, and learn how to write it better.</p></div>
+    <div class="version">● AUTO-DETECT ENABLED</div>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><label>SUPPORTED LANGUAGES</label><strong>10</strong><small>Automatic language recognition</small></article>
+    <article class="stat"><label>ANALYSIS ENGINES</label><strong>02</strong><small>Compiler + AI architecture</small></article>
+    <article class="stat"><label>WORKSPACE STATUS</label><strong class="good" id="workspaceStatus">Connecting...</strong><small>Flask backend</small></article>
+  </section>
+
+  <section class="workspace" id="workspace">
+    <div class="section-head"><div><div class="eyebrow">CODE WORKSPACE</div><h2>New analysis</h2></div><div class="safe">▣ &nbsp; Syntax analysis — submitted programs are not executed</div></div>
+    <div class="editor">
+      <div class="editor-top">
+        <div class="tab"><i class="file-dot"></i>main<span class="extension" id="extension">.py</span></div>
+        <div class="controls">
+          <label for="language">LANGUAGE</label>
+          <select id="language">
+            <option value="auto">✧ Auto-detect</option>
+            <option value="c">C</option><option value="cpp">C++</option><option value="python">Python</option><option value="java">Java</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option><option value="php">PHP</option><option value="rust">Rust</option>
+          </select>
+          <button class="control-btn" id="clear" title="Clear code">⌫</button>
+        </div>
+      </div>
+
+      <div class="detect-bar" id="detectBar">
+        <i class="detect-dot"></i>
+        <span id="detectMessage">Start typing or paste code — CodeCheck will detect the language.</span>
+        <span class="confidence" id="confidence">AWAITING CODE</span>
+      </div>
+
+      <div class="code-area">
+        <div class="numbers" id="numbers">1</div>
+        <textarea id="code" spellcheck="false" placeholder="// Start typing your code here...&#10;// The programming language will be detected automatically."></textarea>
+      </div>
+      <div class="editor-foot"><span id="lineCount">0 lines</span><span id="langFoot">Language: Auto-detect &nbsp;·&nbsp; UTF-8</span></div>
+    </div>
+
+    <div class="actions"><p>TIP &nbsp; Auto-detection works best with a few recognizable lines of code.</p><button class="primary" id="analyze">✧ &nbsp; Analyze Code &nbsp; →</button></div>
+  </section>
+
+  <section class="results">
+    <div class="section-head"><div><div class="eyebrow">DIAGNOSTICS</div><h2>Analysis results</h2></div></div>
+    <div class="results-grid">
+      <article class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-icon">⌘</div><div><b>Compiler Diagnostics</b><small>Syntax and compilation feedback</small></div></div><span class="pill" id="compilerStatus">Waiting</span></div>
+        <div class="empty" id="compilerResult"><div class="symbol">⌁</div><b>No diagnostics yet</b><p>Run an analysis to see syntax and compilation feedback.</p></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div class="panel-title"><div class="panel-icon ai">✧</div><div><b>AI Code Assistant</b><small>Beginner-friendly explanations</small></div></div><span class="pill" id="aiStatus">Gemini</span></div>
+        <div class="empty" id="aiResult"><div class="symbol">✳</div><b>Your AI explanation will appear here</b><p>Get possible causes, explanations and suggested corrections.</p></div>
+      </article>
+    </div>
+    <article class="console"><div class="console-head"><b>● &nbsp; OUTPUT CONSOLE</b><span id="consoleMeta">BACKEND</span></div><div class="console-body" id="output" aria-live="polite">Waiting for your code analysis...</div></article>
+  </section>
+  <footer><b>CODECHECK</b> &nbsp;·&nbsp; Built for curious minds.<span class="foot-right">A student project in development</span></footer>
+</main>
+</div>
+
+<script>
+const editor = document.getElementById("code");
+const languageSelect = document.getElementById("language");
+const detectBar = document.getElementById("detectBar");
+const detectMessage = document.getElementById("detectMessage");
+const confidenceLabel = document.getElementById("confidence");
+const extensionLabel = document.getElementById("extension");
+const langFoot = document.getElementById("langFoot");
+const lineNumbers = document.getElementById("numbers");
+const lineCount = document.getElementById("lineCount");
+
+const languages = {
+  c: {name:"C", ext:".c"},
+  cpp: {name:"C++", ext:".cpp"},
+  python: {name:"Python", ext:".py"},
+  java: {name:"Java", ext:".java"},
+  javascript: {name:"JavaScript", ext:".js"},
+  typescript: {name:"TypeScript", ext:".ts"},
+  csharp: {name:"C#", ext:".cs"},
+  go: {name:"Go", ext:".go"},
+  php: {name:"PHP", ext:".php"},
+  rust: {name:"Rust", ext:".rs"}
+};
+
+let detectedLanguage = null;
+let manualOverride = false;
+
+// Lightweight heuristic detector for frontend demonstration.
+// Ambiguous snippets may need more code or a manual language selection.
+function detectLanguage(source) {
+  const code = source.trim();
+  if (!code) return null;
+
+  const tests = [
+    ["cpp", /#include\s*<iostream>|std::|using\s+namespace\s+std|cout\s*<</m, 0.96],
+    ["c", /#include\s*<stdio\.h>|printf\s*\(|scanf\s*\(|int\s+main\s*\(/m, 0.91],
+    ["python", /^\s*(def\s+\w+\s*\(|class\s+\w+.*:|import\s+\w+|from\s+\w+\s+import)|^\s*print\s*\(/m, 0.90],
+    ["java", /public\s+class\s+\w+|public\s+static\s+void\s+main|System\.out\.print/m, 0.96],
+    ["typescript", /:\s*(string|number|boolean)\b|interface\s+\w+|type\s+\w+\s*=/m, 0.87],
+    ["csharp", /using\s+System\s*;|namespace\s+\w+|Console\.Write(Line)?\s*\(/m, 0.94],
+    ["go", /^\s*package\s+main\b|fmt\.Print|func\s+main\s*\(/m, 0.94],
+    ["rust", /^\s*fn\s+main\s*\(|let\s+mut\s+\w+|println!\s*\(/m, 0.94],
+    ["php", /<\?php|\$\w+\s*=|echo\s+['"]/m, 0.96],
+    ["javascript", /console\.log\s*\(|\b(const|let|var)\s+\w+\s*=|function\s+\w+\s*\(/m, 0.80]
+  ];
+
+  const matches = tests
+    .filter(([, pattern]) => pattern.test(code))
+    .map(([language, , score]) => ({language, score}));
+
+  if (!matches.length) return null;
+
+  // C++ is checked before C; TypeScript before JavaScript.
+  matches.sort((a,b) => b.score - a.score);
+  return matches[0];
+}
+
+function setDetectedLanguage(language, score, manual = false) {
+  detectedLanguage = language;
+  const info = languages[language];
+  if (!info) return;
+
+  languageSelect.value = manual ? language : "auto";
+  extensionLabel.textContent = info.ext;
+  langFoot.textContent = `Language: ${info.name} · UTF-8`;
+  detectBar.classList.add("detected");
+  detectBar.classList.remove("uncertain");
+  detectMessage.innerHTML = `Detected language: <strong>${info.name}</strong>`;
+  confidenceLabel.textContent = manual ? "MANUAL SELECTION" : `CONFIDENCE: ${Math.round(score * 100)}%`;
+}
+
+function resetDetection(message = "Start typing or paste code — CodeCheck will detect the language.") {
+  detectedLanguage = null;
+  extensionLabel.textContent = ".txt";
+  langFoot.textContent = "Language: Auto-detect · UTF-8";
+  detectBar.classList.remove("detected", "uncertain");
+  detectMessage.textContent = message;
+  confidenceLabel.textContent = "AWAITING CODE";
+}
+
+function updateEditor() {
+  const count = editor.value ? editor.value.split("\n").length : 0;
+  lineNumbers.innerHTML = Array.from({length: Math.max(1,count)}, (_,i) => i+1).join("<br>");
+  lineCount.textContent = `${count} ${count === 1 ? "line" : "lines"}`;
+
+  if (manualOverride) return;
+
+  const result = detectLanguage(editor.value);
+  if (result) {
+    setDetectedLanguage(result.language, result.score);
+  } else {
+    resetDetection(editor.value.trim() ? "Code detected, but the language is not clear yet. Keep typing or choose manually." : undefined);
+    if (editor.value.trim()) {
+      detectBar.classList.add("uncertain");
+      confidenceLabel.textContent = "NOT IDENTIFIED";
+    }
+  }
+}
+
+editor.addEventListener("input", updateEditor);
+
+editor.addEventListener("keydown", event => {
+  if (event.key === "Tab") {
+    event.preventDefault();
+    editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
+    updateEditor();
+  }
+});
+
+languageSelect.addEventListener("change", () => {
+  const selected = languageSelect.value;
+  if (selected === "auto") {
+    manualOverride = false;
+    updateEditor();
+    return;
+  }
+  manualOverride = true;
+  setDetectedLanguage(selected, 1, true);
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  editor.value = "";
+  manualOverride = false;
+  languageSelect.value = "auto";
+  updateEditor();
+  editor.focus();
+});
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+
+function renderCompiler(result) {
+  const container = document.getElementById("compilerResult");
+  const status = document.getElementById("compilerStatus");
+  status.textContent = result.status || "Completed";
+  const issues = Array.isArray(result.diagnostics) ? result.diagnostics : [];
+  const heading = result.ok ? "No syntax issues detected" : "Issues found";
+  const summary = result.message || (result.ok ? "The syntax check completed successfully." : "Review the diagnostics below.");
+  container.className = "";
+  container.innerHTML = `<div style="text-align:left;padding:14px 3px">
+    <b style="font-size:11px">${escapeHTML(heading)}</b>
+    <p style="font-size:9px;color:var(--muted);line-height:1.6">${escapeHTML(summary)}</p>
+    ${issues.length ? issues.map(item => `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#cbd5e1;font:10px/1.6 'DM Mono',monospace">${escapeHTML(item)}</pre>`).join("") : ""}
+  </div>`;
+}
+
+function renderAI(result) {
+  const container = document.getElementById("aiResult");
+  const status = document.getElementById("aiStatus");
+  status.textContent = result.available ? "Gemini ready" : "Unavailable";
+  container.className = "";
+  if (!result.available) {
+    container.innerHTML = `<div class="empty"><div class="symbol">✳</div><b>AI explanation unavailable</b><p>${escapeHTML(result.explanation || "Check the server's Gemini API configuration.")}</p></div>`;
+    return;
+  }
+  const explanation = escapeHTML(result.explanation || "No explanation returned.");
+  const suggestions = Array.isArray(result.suggestions) ? result.suggestions : [];
+  const corrected = result.corrected_code;
+  container.innerHTML = `<div style="text-align:left;padding:14px 3px">
+    <div style="font-size:10px;line-height:1.75;white-space:pre-wrap">${explanation}</div>
+    ${suggestions.length ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested next steps</b><ul style="padding-left:18px;color:#b9c5d5;font-size:9px;line-height:1.8">${suggestions.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>` : ""}
+    ${corrected ? `<b style="display:block;margin-top:13px;font-size:10px">Suggested corrected code</b><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0c121b;border:1px solid var(--line);border-radius:6px;padding:10px;color:#cbd5e1;font:10px/1.6 'DM Mono',monospace">${escapeHTML(corrected)}</pre><button class="control-btn" id="useCorrection" style="margin-top:8px">Use suggested code</button>` : ""}
+  </div>`;
+  if (corrected) {
+    document.getElementById("useCorrection").addEventListener("click", () => {
+      editor.value = corrected;
+      manualOverride = true;
+      languageSelect.value = detectedLanguage || languageSelect.value;
+      updateEditor();
+    });
+  }
+}
+
+async function checkBackend() {
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    document.getElementById("systemStatus").textContent = data.status === "ok" ? "Backend connected" : "Backend issue";
+    document.getElementById("workspaceStatus").textContent = data.status === "ok" ? "Backend ready" : "Check backend";
+  } catch (_) {
+    document.getElementById("systemStatus").textContent = "Backend unavailable";
+    document.getElementById("workspaceStatus").textContent = "Offline";
+  }
+}
+
+document.getElementById("analyze").addEventListener("click", async () => {
+  const output = document.getElementById("output");
+  const button = document.getElementById("analyze");
+  const code = editor.value.trim();
+  if (!code) {
+    output.textContent = "Please enter some code before analysis.";
+    editor.focus();
+    return;
+  }
+  const selected = manualOverride ? languageSelect.value : detectedLanguage;
+  if (!selected || selected === "auto") {
+    output.textContent = "Language could not be identified confidently. Please select it manually.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Analyzing...";
+  document.getElementById("compilerStatus").textContent = "Checking";
+  document.getElementById("aiStatus").textContent = "Thinking";
+  output.textContent = "Sending code to the CodeCheck backend...";
+  try {
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({code, language:selected})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+    renderCompiler(data.compiler);
+    renderAI(data.ai);
+    output.textContent = data.console || "Analysis completed.";
+  } catch (error) {
+    output.textContent = `Backend error: ${error.message}`;
+    document.getElementById("compilerStatus").textContent = "Error";
+    document.getElementById("aiStatus").textContent = "Unavailable";
+  } finally {
+    button.disabled = false;
+    button.textContent = "✧  Analyze Code  →";
+  }
+});
+
+checkBackend();
+
+updateEditor();
+</script>
+</body>
+</html>
