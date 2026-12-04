@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#090c12;--side:#0e131c;--panel:#111925;--panel2:#151e2b;--line:#263244;--text:#edf2fa;--muted:#8794a8;--purple:#a596ff;--green:#5bd6a1;--red:#ff777f;--amber:#e8bd69}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}button,select,textarea{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--side);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.6px}.logo-icon{height:34px;width:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#b2a5ff,#705de8);font-size:20px;color:white}.logo-icon span{color:#d6ffe9}.menu-label,.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#8491a5}.menu-label{margin:50px 0 14px 10px}.nav{display:grid;gap:6px}.nav a{padding:12px 11px;border-radius:8px;color:#9ca8ba;text-decoration:none;font-size:11px;font-weight:650}.nav a:hover,.nav a.active{background:#211e39;color:#c8bfff}.nav-icon{display:inline-block;width:23px;font-size:15px}.soon{float:right;font-size:8px;color:#778397}.side-bottom{margin-top:auto}.help{padding:15px;border:1px solid #302a4d;border-radius:10px;background:linear-gradient(145deg,#201d32,#151a26);margin-bottom:19px}.help b{font-size:11px}.help p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0 0}.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:10px}.avatar{width:33px;height:33px;border-radius:9px;background:#2b2548;color:#c9bfff;display:grid;place-items:center;font-size:10px;font-weight:800}.profile strong,.profile small{display:block}.profile strong{font-size:10px}.profile small{font-size:9px;color:var(--muted);margin-top:3px}.online{margin-left:auto;width:7px;height:7px;background:var(--green);border-radius:50%}.main{margin-left:245px;padding:0 48px;max-width:1600px}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:10px;color:var(--muted)}.crumb span{padding:0 9px;color:#4e5a6d}.crumb b{color:white}.top-right{display:flex;align-items:center;gap:19px}.system{font-size:9px;color:#a4afbf}.system i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}.github{font-size:10px;text-decoration:none;color:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px}.welcome{display:flex;justify-content:space-between;align-items:end;padding:39px 0 26px}.welcome h1{font-size:30px;letter-spacing:-1.4px;margin:9px 0 7px}.welcome h1 span{color:var(--purple)}.welcome p{font-size:11px;color:var(--muted)}.version{border:1px solid #343b4c;border-radius:30px;padding:8px 11px;color:#abb5c5;font-size:8px;letter-spacing:.8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat label{font-size:8px;color:#8d9aad;letter-spacing:1px;font-weight:800}.stat strong{display:block;font-size:22px;margin:9px 0 2px}.stat small{font-size:9px;color:var(--muted)}.stat .good{font-size:16px;color:var(--green);margin-top:13px}.workspace{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head h2{font-size:18px;margin:5px 0 0}.safe{font-size:9px;color:#d0b978;background:#2a2618;border:1px solid #484027;border-radius:6px;padding:7px 10px}.editor{background:#0e141e;border:1px solid #2b3749;border-radius:11px;overflow:hidden}.editor-top{height:49px;background:#121a27;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}.tab{height:49px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--purple);font:11px 'DM Mono',monospace}.file-dot{height:7px;width:7px;background:#b4a6ff;border-radius:50%}.extension{color:#8491a5}.controls{display:flex;align-items:center;gap:9px}.controls label{font-size:8px;letter-spacing:1px;color:var(--muted)}select{background:#1a2433;border:1px solid #344155;border-radius:6px;color:#e7edf7;padding:7px 24px 7px 9px;font-size:10px;outline:none}.control-btn{background:transparent;color:#b7c1d0;border:1px solid #344155;border-radius:6px;padding:6px 9px;cursor:pointer}.detect-bar{min-height:38px;padding:8px 14px;display:flex;align-items:center;gap:9px;background:#101a20;border-bottom:1px solid #263b38;font-size:9px;color:#a8b6c5}.detect-dot{width:7px;height:7px;border-radius:50%;background:#68758a}.detect-bar.detected .detect-dot{background:var(--green);box-shadow:0 0 9px #5bd6a177}.detect-bar.uncertain .detect-dot{background:var(--amber)}.detect-bar strong{color:#dce8e4;font-weight:700}.confidence{margin-left:auto;color:#8294a4}.code-area{display:flex;min-height:285px;padding:17px 0;font:12px/1.9 'DM Mono',monospace}.numbers{width:48px;flex-shrink:0;text-align:right;padding-right:15px;color:#586579;user-select:none}.code-area textarea{width:100%;min-height:255px;resize:vertical;background:transparent;border:0;outline:0;color:#d0dcef;padding:0 17px;font:12px/1.9 'DM Mono',monospace;tab-size:4;white-space:pre;overflow:auto}.code-area textarea::placeholder{color:#5d6a7e}.editor-foot{height:31px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 14px;color:#78869a;font-size:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin:13px 0 32px}.actions p{font-size:9px;color:var(--muted)}.primary{border:0;border-radius:7px;background:linear-gradient(135deg,#a394ff,#7663e8);color:white;padding:12px 16px;font-size:10px;font-weight:800;cursor:pointer}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.results{margin-top:3px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{min-height:205px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel-title{display:flex;align-items:center;gap:10px}.panel-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#1d3040;color:#8bcaff}.panel-icon.ai{background:#2a2445;color:#b6aaff}.panel-title b,.panel-title small{display:block}.panel-title b{font-size:10px}.panel-title small{font-size:8px;color:var(--muted);margin-top:3px}.pill{font-size:8px;color:#a99aff;background:#28213e;border:1px solid #453a69;border-radius:20px;padding:5px 8px}.empty{text-align:center;padding:34px 10px 12px}.empty .symbol{font-size:23px;color:#9688ed;margin-bottom:8px}.empty b{display:block;font-size:10px}.empty p{font-size:9px;color:var(--muted);line-height:1.6;max-width:260px;margin:7px auto 0}.console{margin-top:13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.console-head{height:38px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.8px}.console-head span{color:#77859a;font-size:8px}.console-body{padding:16px;min-height:65px;color:#91a0b5;font:10px 'DM Mono',monospace}footer{border-top:1px solid var(--line);margin-top:31px;padding:19px 0 24px;color:#6f7c90;font-size:8px;letter-spacing:.7px}footer b{color:var(--purple)}.foot-right{float:right;letter-spacing:0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}button,select,textarea{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--side);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5}.logo{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.6px}.logo-icon{height:34px;width:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#b2a5ff,#705de8);font-size:20px;color:white}.logo-icon span{color:#d6ffe9}.menu-label,.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#8491a5}.menu-label{margin:50px 0 14px 10px}.nav{display:grid;gap:6px}.nav a{padding:12px 11px;border-radius:8px;color:#9ca8ba;text-decoration:none;font-size:11px;font-weight:650}.nav a:hover,.nav a.active{background:#211e39;color:#c8bfff}.nav-icon{display:inline-block;width:23px;font-size:15px}.soon{float:right;font-size:8px;color:#778397}.side-bottom{margin-top:auto}.help{padding:15px;border:1px solid #302a4d;border-radius:10px;background:linear-gradient(145deg,#201d32,#151a26);margin-bottom:19px}.help b{font-size:11px}.help p{font-size:10px;color:var(--muted);line-height:1.6;margin:7px 0 0}.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:10px}.avatar{width:33px;height:33px;border-radius:9px;background:#2b2548;color:#c9bfff;display:grid;place-items:center;font-size:10px;font-weight:800}.profile strong,.profile small{display:block}.profile strong{font-size:10px}.profile small{font-size:9px;color:var(--muted);margin-top:3px}.online{margin-left:auto;width:7px;height:7px;background:var(--green);border-radius:50%}.main{margin-left:245px;padding:0 48px;max-width:1600px}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.crumb{font-size:10px;color:var(--muted)}.crumb span{padding:0 9px;color:#4e5a6d}.crumb b{color:white}.top-right{display:flex;align-items:center;gap:19px}.system{font-size:9px;color:#a4afbf}.system i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}.github{font-size:10px;text-decoration:none;color:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px}.welcome{display:flex;justify-content:space-between;align-items:end;padding:39px 0 26px}.welcome h1{font-size:30px;letter-spacing:-1.4px;margin:9px 0 7px}.welcome h1 span{color:var(--purple)}.welcome p{font-size:11px;color:var(--muted)}.version{border:1px solid #343b4c;border-radius:30px;padding:8px 11px;color:#abb5c5;font-size:8px;letter-spacing:.8px}.stats{display:grid;grid-template-columns:minmax(220px,280px);gap:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat label{font-size:8px;color:#8d9aad;letter-spacing:1px;font-weight:800}.stat strong{display:block;font-size:22px;margin:9px 0 2px}.stat small{font-size:9px;color:var(--muted)}.stat .good{font-size:16px;color:var(--green);margin-top:13px}.workspace{margin-top:35px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head h2{font-size:18px;margin:5px 0 0}.safe{font-size:9px;color:#d0b978;background:#2a2618;border:1px solid #484027;border-radius:6px;padding:7px 10px}.editor{background:#0e141e;border:1px solid #2b3749;border-radius:11px;overflow:hidden}.editor-top{height:49px;background:#121a27;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}.tab{height:49px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--purple);font:11px 'DM Mono',monospace}.file-dot{height:7px;width:7px;background:#b4a6ff;border-radius:50%}.extension{color:#8491a5}.controls{display:flex;align-items:center;gap:9px}.controls label{font-size:8px;letter-spacing:1px;color:var(--muted)}select{background:#1a2433;border:1px solid #344155;border-radius:6px;color:#e7edf7;padding:7px 24px 7px 9px;font-size:10px;outline:none}.control-btn{background:transparent;color:#b7c1d0;border:1px solid #344155;border-radius:6px;padding:6px 9px;cursor:pointer}.detect-bar{min-height:38px;padding:8px 14px;display:flex;align-items:center;gap:9px;background:#101a20;border-bottom:1px solid #263b38;font-size:9px;color:#a8b6c5}.detect-dot{width:7px;height:7px;border-radius:50%;background:#68758a}.detect-bar.detected .detect-dot{background:var(--green);box-shadow:0 0 9px #5bd6a177}.detect-bar.uncertain .detect-dot{background:var(--amber)}.detect-bar strong{color:#dce8e4;font-weight:700}.confidence{margin-left:auto;color:#8294a4}.code-area{display:flex;min-height:285px;padding:17px 0;font:12px/1.9 'DM Mono',monospace}.numbers{width:48px;flex-shrink:0;text-align:right;padding-right:15px;color:#586579;user-select:none}.code-area textarea{width:100%;min-height:255px;resize:vertical;background:transparent;border:0;outline:0;color:#d0dcef;padding:0 17px;font:12px/1.9 'DM Mono',monospace;tab-size:4;white-space:pre;overflow:auto}.code-area textarea::placeholder{color:#5d6a7e}.editor-foot{height:31px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 14px;color:#78869a;font-size:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin:13px 0 32px}.actions p{font-size:9px;color:var(--muted)}.primary{border:0;border-radius:7px;background:linear-gradient(135deg,#a394ff,#7663e8);color:white;padding:12px 16px;font-size:10px;font-weight:800;cursor:pointer}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.results{margin-top:3px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{min-height:205px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.panel-head{display:flex;align-items:center;justify-content:space-between}.panel-title{display:flex;align-items:center;gap:10px}.panel-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#1d3040;color:#8bcaff}.panel-icon.ai{background:#2a2445;color:#b6aaff}.panel-title b,.panel-title small{display:block}.panel-title b{font-size:10px}.panel-title small{font-size:8px;color:var(--muted);margin-top:3px}.pill{font-size:8px;color:#a99aff;background:#28213e;border:1px solid #453a69;border-radius:20px;padding:5px 8px}.empty{text-align:center;padding:34px 10px 12px}.empty .symbol{font-size:23px;color:#9688ed;margin-bottom:8px}.empty b{display:block;font-size:10px}.empty p{font-size:9px;color:var(--muted);line-height:1.6;max-width:260px;margin:7px auto 0}.console{margin-top:13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.console-head{height:38px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.8px}.console-head span{color:#77859a;font-size:8px}.console-body{padding:16px;min-height:65px;color:#91a0b5;font:10px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);margin-top:31px;padding:19px 0 24px;color:#6f7c90;font-size:8px;letter-spacing:.7px}footer b{color:var(--purple)}.foot-right{float:right;letter-spacing:0}
 @media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;padding:0 25px}}@media(max-width:680px){.sidebar{display:none}.main{margin:0;padding:0 16px}.welcome{display:block;padding:29px 0 22px}.welcome h1{font-size:25px}.version{display:inline-block;margin-top:15px}.stats{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:9px}.results-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:12px}.primary{width:100%}.foot-right{float:none;display:block;margin-top:8px}.top-right{gap:8px}.system{font-size:8px}}
 
 .primary:disabled{opacity:.65;cursor:wait;transform:none}
@@ -39,33 +39,17 @@
 <main class="main" id="dashboard">
   <header class="topbar">
     <div class="crumb">Workspace <span>/</span><b>Dashboard</b></div>
-    <div class="top-right"><div class="system"><i></i><span id="systemStatus">Connecting to backend...</span></div><a class="github" href="https://github.com/" target="_blank">GitHub ↗</a></div>
+    <div class="top-right"><a class="github" href="https://github.com/infantroshanfaps-cloud" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </header>
 
-  <section class="welcome">
-    <div><div class="eyebrow">YOUR DEVELOPMENT COMPANION</div><h1>Make errors <span>make sense.</span></h1><p>Analyze your code, understand issues, and learn how to write it better.</p></div>
-    <div class="version">● AUTO-DETECT ENABLED</div>
-  </section>
-
-  <section class="stats">
-    <article class="stat"><label>SUPPORTED LANGUAGES</label><strong>10</strong><small>Automatic language recognition</small></article>
-    <article class="stat"><label>ANALYSIS ENGINES</label><strong>02</strong><small>Compiler + AI architecture</small></article>
-    <article class="stat"><label>WORKSPACE STATUS</label><strong class="good" id="workspaceStatus">Connecting...</strong><small>Flask backend</small></article>
-  </section>
+<section class="stats"><article class="stat"><label>SUPPORTED LANGUAGES</label><strong>10</strong><small>Automatic language recognition</small></article></section>
 
   <section class="workspace" id="workspace">
-    <div class="section-head"><div><div class="eyebrow">CODE WORKSPACE</div><h2>New analysis</h2></div><div class="safe">▣ &nbsp; Syntax analysis — submitted programs are not executed</div></div>
+    <div class="section-head"><div><div class="eyebrow">CODE WORKSPACE</div><h2>New analysis</h2></div></div>
     <div class="editor">
       <div class="editor-top">
         <div class="tab"><i class="file-dot"></i>main<span class="extension" id="extension">.py</span></div>
-        <div class="controls">
-          <label for="language">LANGUAGE</label>
-          <select id="language">
-            <option value="auto">✧ Auto-detect</option>
-            <option value="c">C</option><option value="cpp">C++</option><option value="python">Python</option><option value="java">Java</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option><option value="php">PHP</option><option value="rust">Rust</option>
-          </select>
-          <button class="control-btn" id="clear" title="Clear code">⌫</button>
-        </div>
+        <div class="controls"><span style="font-size:8px;color:var(--muted);letter-spacing:1px">AUTO-DETECT</span><button class="control-btn" id="clear" title="Clear code">⌫</button></div>
       </div>
 
       <div class="detect-bar" id="detectBar">
@@ -76,7 +60,7 @@
 
       <div class="code-area">
         <div class="numbers" id="numbers">1</div>
-        <textarea id="code" spellcheck="false" placeholder="// Start typing your code here...&#10;// The programming language will be detected automatically."></textarea>
+        <textarea id="code" spellcheck="false" placeholder="Paste or type your code here...&#10;CodeCheck will detect the language automatically."></textarea>
       </div>
       <div class="stdin-panel">
         <label for="stdin">CUSTOM PROGRAM INPUT (STDIN)</label>
@@ -103,13 +87,12 @@
     </div>
     <article class="console"><div class="console-head"><b>● &nbsp; OUTPUT CONSOLE</b><span id="consoleMeta">BACKEND</span></div><div class="console-body" id="output" aria-live="polite">Waiting for your code analysis...</div></article>
   </section>
-  <footer><b>CODECHECK</b> &nbsp;·&nbsp; Built for curious minds.<span class="foot-right">A student project in development</span></footer>
+  <footer><b>CODECHECK</b> &nbsp;·&nbsp; Built for curious minds.</footer>
 </main>
 </div>
 
 <script>
 const editor = document.getElementById("code");
-const languageSelect = document.getElementById("language");
 const detectBar = document.getElementById("detectBar");
 const detectMessage = document.getElementById("detectMessage");
 const confidenceLabel = document.getElementById("confidence");
@@ -132,10 +115,8 @@ const languages = {
 };
 
 let detectedLanguage = null;
-let manualOverride = false;
 
-// Lightweight heuristic detector for frontend demonstration.
-// Ambiguous snippets may need more code or a manual language selection.
+// Automatic language detector. Ambiguous snippets may need additional recognizable code.
 function detectLanguage(source) {
   const code = source.trim();
   if (!code) return null;
@@ -164,18 +145,17 @@ function detectLanguage(source) {
   return matches[0];
 }
 
-function setDetectedLanguage(language, score, manual = false) {
+function setDetectedLanguage(language, score) {
   detectedLanguage = language;
   const info = languages[language];
   if (!info) return;
 
-  languageSelect.value = manual ? language : "auto";
   extensionLabel.textContent = info.ext;
   langFoot.textContent = `Language: ${info.name} · UTF-8`;
   detectBar.classList.add("detected");
   detectBar.classList.remove("uncertain");
   detectMessage.innerHTML = `Detected language: <strong>${info.name}</strong>`;
-  confidenceLabel.textContent = manual ? "MANUAL SELECTION" : `CONFIDENCE: ${Math.round(score * 100)}%`;
+  confidenceLabel.textContent = `CONFIDENCE: ${Math.round(score * 100)}%`;
 }
 
 function resetDetection(message = "Start typing or paste code — CodeCheck will detect the language.") {
@@ -192,13 +172,11 @@ function updateEditor() {
   lineNumbers.innerHTML = Array.from({length: Math.max(1,count)}, (_,i) => i+1).join("<br>");
   lineCount.textContent = `${count} ${count === 1 ? "line" : "lines"}`;
 
-  if (manualOverride) return;
-
   const result = detectLanguage(editor.value);
   if (result) {
     setDetectedLanguage(result.language, result.score);
   } else {
-    resetDetection(editor.value.trim() ? "Code detected, but the language is not clear yet. Keep typing or choose manually." : undefined);
+    resetDetection(editor.value.trim() ? "Language not identified yet. Add a few more recognizable lines of code." : undefined);
     if (editor.value.trim()) {
       detectBar.classList.add("uncertain");
       confidenceLabel.textContent = "NOT IDENTIFIED";
@@ -216,21 +194,9 @@ editor.addEventListener("keydown", event => {
   }
 });
 
-languageSelect.addEventListener("change", () => {
-  const selected = languageSelect.value;
-  if (selected === "auto") {
-    manualOverride = false;
-    updateEditor();
-    return;
-  }
-  manualOverride = true;
-  setDetectedLanguage(selected, 1, true);
-});
 
 document.getElementById("clear").addEventListener("click", () => {
   editor.value = "";
-  manualOverride = false;
-  languageSelect.value = "auto";
   updateEditor();
   editor.focus();
 });
@@ -276,22 +242,8 @@ function renderAI(result) {
   if (corrected) {
     document.getElementById("useCorrection").addEventListener("click", () => {
       editor.value = corrected;
-      manualOverride = true;
-      languageSelect.value = detectedLanguage || languageSelect.value;
       updateEditor();
     });
-  }
-}
-
-async function checkBackend() {
-  try {
-    const response = await fetch("/api/health");
-    const data = await response.json();
-    document.getElementById("systemStatus").textContent = data.status === "ok" ? "Backend connected" : "Backend issue";
-    document.getElementById("workspaceStatus").textContent = data.status === "ok" ? "Backend ready" : "Check backend";
-  } catch (_) {
-    document.getElementById("systemStatus").textContent = "Backend unavailable";
-    document.getElementById("workspaceStatus").textContent = "Offline";
   }
 }
 
@@ -304,9 +256,9 @@ document.getElementById("analyze").addEventListener("click", async () => {
     editor.focus();
     return;
   }
-  const selected = manualOverride ? languageSelect.value : detectedLanguage;
-  if (!selected || selected === "auto") {
-    output.textContent = "Language could not be identified confidently. Please select it manually.";
+  const selected = detectedLanguage;
+  if (!selected) {
+    output.textContent = "CodeCheck could not identify the programming language automatically. Add a few more recognizable lines of code and try again.";
     return;
   }
 
@@ -345,7 +297,6 @@ document.getElementById("analyze").addEventListener("click", async () => {
   }
 });
 
-checkBackend();
 
 updateEditor();
 </script>
