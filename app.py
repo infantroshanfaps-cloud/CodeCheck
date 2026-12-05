@@ -106,11 +106,9 @@ def judge0_headers():
 # =====================================
 
 def execute_code(code, language, stdin=""):
-    """
-    Submit code to Judge0 and poll for a terminal result.
-    The polling window is bounded to avoid occupying a Gunicorn worker forever.
-    """
+
     language_info = LANGUAGES.get(language)
+
     if not language_info:
         raise ValueError("Unsupported programming language.")
 
@@ -124,39 +122,30 @@ def execute_code(code, language, stdin=""):
         "memory_limit": 128000
     }
 
+    # Submit code to Judge0
     response = requests.post(
         f"{JUDGE0_URL}/submissions/",
-        params={"base64_encoded": "false", "wait": "false"},
+        params={
+            "base64_encoded": "false",
+            "wait": "false"
+        },
         headers=judge0_headers(),
         json=payload,
-        timeout=(5, 12)
+        timeout=10
     )
+
     response.raise_for_status()
 
-    try:
-        submission = response.json()
-    except ValueError as error:
-        raise RuntimeError(
-            "Execution service returned an unreadable submission response."
-        ) from error
+    result = response.json()
+    token = result.get("token")
 
-    token = submission.get("token") if isinstance(submission, dict) else None
     if not token:
-        raise RuntimeError(
-            "Execution service did not return a submission token."
-        )
+        raise RuntimeError("Execution service did not return a submission token.")
 
-    # Allow up to 55 seconds for Judge0 queueing and execution.
-    deadline = time.monotonic() + 55
-    last_status = "Queued"
+    # Poll until execution finishes
+    for _ in range(40):
 
-    while time.monotonic() < deadline:
-        remaining = deadline - time.monotonic()
-        time.sleep(min(1.0, max(0, remaining)))
-
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            break
+        time.sleep(0.5)
 
         result_response = requests.get(
             f"{JUDGE0_URL}/submissions/{token}",
@@ -168,33 +157,23 @@ def execute_code(code, language, stdin=""):
                 )
             },
             headers=judge0_headers(),
-            timeout=(5, min(8, max(1, remaining)))
+            timeout=10
         )
+
         result_response.raise_for_status()
 
-        try:
-            result = result_response.json()
-        except ValueError as error:
-            raise RuntimeError(
-                "Execution service returned an unreadable result response."
-            ) from error
+        result = result_response.json()
 
-        if not isinstance(result, dict):
-            raise RuntimeError(
-                "Execution service returned an unexpected result format."
-            )
-
-        status = result.get("status") or {}
+        status = result.get("status", {})
         status_id = status.get("id")
-        last_status = status.get("description", "Unknown")
 
-        # Judge0 status 1 = In Queue; 2 = Processing.
+        # 1 = In Queue
+        # 2 = Processing
         if status_id not in (1, 2):
             return result
 
     raise TimeoutError(
-        "Judge0 is still processing this submission after 55 seconds "
-        f"(last status: {last_status}). Please try again."
+        "Execution service took too long to respond."
     )
 
 
