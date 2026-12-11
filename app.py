@@ -25,12 +25,17 @@ GEMINI_MODEL = os.environ.get(
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
-JUDGE0_URL = os.environ.get(
+# OnlineCompiler.io provides a Judge0-compatible API.
+EXECUTION_API_URL = os.environ.get(
     "JUDGE0_API_URL",
-    "https://ce.judge0.com"
+    "https://api.onlinecompiler.io/api/judge0"
 ).rstrip("/")
 
-JUDGE0_API_KEY = os.environ.get("JUDGE0_API_KEY")
+# Prefer the new variable name; retain the old one during migration.
+EXECUTION_API_KEY = (
+    os.environ.get("ONLINECOMPILER_API_KEY")
+    or os.environ.get("JUDGE0_API_KEY")
+)
 
 client = (
     genai.Client(api_key=GEMINI_API_KEY)
@@ -89,16 +94,49 @@ LANGUAGES = {
 # JUDGE0 HEADERS
 # =====================================
 
-def judge0_headers():
+def execution_headers():
 
-    headers = {
-        "Content-Type": "application/json"
+    if not EXECUTION_API_KEY:
+        raise RuntimeError(
+            "OnlineCompiler API key is missing. "
+            "Set ONLINECOMPILER_API_KEY in your Render environment."
+        )
+
+    return {
+        "Content-Type": "application/json",
+        "X-Auth-Token": EXECUTION_API_KEY
     }
 
-    if JUDGE0_API_KEY:
-        headers["X-Auth-Token"] = JUDGE0_API_KEY
 
-    return headers
+def raise_api_error(response, operation):
+
+    try:
+        details = response.json().get("error", "")
+    except (ValueError, AttributeError):
+        details = ""
+
+    if response.status_code in (401, 403):
+        message = (
+            "OnlineCompiler authentication failed. Check that "
+            "ONLINECOMPILER_API_KEY contains a valid REST API key."
+        )
+    elif response.status_code == 429:
+        message = (
+            "OnlineCompiler account limit reached (HTTP 429). "
+            "Please wait and check your API usage and plan."
+        )
+    elif response.status_code == 503:
+        message = (
+            "OnlineCompiler could not accept the run right now (HTTP 503). "
+            "Please wait a few seconds and try again."
+        )
+    else:
+        message = f"OnlineCompiler {operation} failed (HTTP {response.status_code})."
+
+    if details:
+        message += f" Details: {str(details)[:300]}"
+
+    raise RuntimeError(message)
 
 
 # =====================================
@@ -122,33 +160,61 @@ def execute_code(code, language, stdin=""):
         "memory_limit": 128000
     }
 
-    # Submit code to Judge0
-    response = requests.post(
-        f"{JUDGE0_URL}/submissions/",
-        params={
-            "base64_encoded": "false",
-            "wait": "false"
-        },
-        headers=judge0_headers(),
-        json=payload,
-        timeout=10
-    )
+    headers = execution_headers()
+    submission_url = f"{EXECUTION_API_URL}/submissions/"
 
-    response.raise_for_status()
+    # Retry temporary service-busy responses a maximum of 3 times.
+    response = None
+    for attempt in range(3):
+        response = requests.post(
+            submission_url,
+            params={
+                "base64_encoded": "false",
+                "wait": "false"
+            },
+            headers=headers,
+            json=payload,
+            timeout=15
+        )
 
-    result = response.json()
+        if response.status_code == 503 and attempt < 2:
+            app.logger.warning(
+                "OnlineCompiler is temporarily unavailable; retry %s/2",
+                attempt + 1
+            )
+            time.sleep(1 * (2 ** attempt))
+            continue
+
+        if not response.ok:
+            raise_api_error(response, "submission")
+
+        break
+
+    try:
+        result = response.json()
+    except ValueError as error:
+        raise RuntimeError(
+            "OnlineCompiler returned an invalid response. Please try again."
+        ) from error
+
     token = result.get("token")
 
-    if not token:
-        raise RuntimeError("Execution service did not return a submission token.")
+    # Some compatible APIs may return a completed result immediately.
+    if not token and result.get("status", {}).get("id") not in (1, 2):
+        return result
 
-    # Poll until execution finishes
-    for _ in range(40):
+    if not token:
+        raise RuntimeError(
+            "OnlineCompiler did not return a submission token."
+        )
+
+    # Poll until execution finishes.
+    for _ in range(60):
 
         time.sleep(0.5)
 
         result_response = requests.get(
-            f"{JUDGE0_URL}/submissions/{token}",
+            f"{EXECUTION_API_URL}/submissions/{token}",
             params={
                 "base64_encoded": "false",
                 "fields": (
@@ -156,24 +222,29 @@ def execute_code(code, language, stdin=""):
                     "message,status,time,memory"
                 )
             },
-            headers=judge0_headers(),
-            timeout=10
+            headers=headers,
+            timeout=15
         )
 
-        result_response.raise_for_status()
+        if not result_response.ok:
+            raise_api_error(result_response, "result retrieval")
 
-        result = result_response.json()
+        try:
+            result = result_response.json()
+        except ValueError as error:
+            raise RuntimeError(
+                "OnlineCompiler returned an invalid execution result."
+            ) from error
 
         status = result.get("status", {})
         status_id = status.get("id")
 
-        # 1 = In Queue
-        # 2 = Processing
+        # Judge0-compatible status IDs: 1 = In Queue, 2 = Processing.
         if status_id not in (1, 2):
             return result
 
     raise TimeoutError(
-        "Execution service took too long to respond."
+        "Code execution took too long. Please try again."
     )
 
 
@@ -395,7 +466,7 @@ def health():
         "status": "ok",
         "service": "CodeCheck",
         "gemini": bool(client),
-        "execution_engine": "Judge0 CE",
+        "execution_engine": "OnlineCompiler.io (Judge0-compatible API)",
         "supported_languages": list(LANGUAGES.keys())
     })
 
@@ -456,12 +527,20 @@ def analyze():
             execution_result
         )
 
-    except requests.RequestException:
+    except RuntimeError as error:
 
-        app.logger.exception("Judge0 connection failed")
+        app.logger.warning("Execution service issue: %s", error)
 
         return jsonify({
-            "error": "Could not connect to the execution service. Please try again."
+            "error": str(error)
+        }), 503
+
+    except requests.RequestException:
+
+        app.logger.exception("OnlineCompiler connection failed")
+
+        return jsonify({
+            "error": "Could not connect to OnlineCompiler.io. Please try again."
         }), 503
 
     except TimeoutError as error:
